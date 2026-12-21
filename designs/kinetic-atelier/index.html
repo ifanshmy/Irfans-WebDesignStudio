@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" data-sun="noon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOVA Atelier — Spatial Architecture &amp; Tactile Objects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --raw-alabaster: #F4F0E8;
+      --raw-sand: #E8E1D3;
+      --raw-walnut: #151311;
+      --raw-forest: #111513;
+      --raw-forest-2: #19201C;
+      --raw-kiln: #B84422;
+      --raw-kiln-deep: #963418;
+      --raw-muted: #5A534A;
+      --raw-muted-dark: #A8A59B;
+      --raw-rule: #D5CCB9;
+      --raw-rule-dark: rgba(244, 240, 232, 0.14);
+      --raw-white: #FFFFFF;
+
+      --bg: var(--raw-alabaster);
+      --surface: var(--raw-sand);
+      --ink: var(--raw-walnut);
+      --muted: var(--raw-muted);
+      --rule: var(--raw-rule);
+      --accent: var(--raw-kiln);
+      --dark-bg: var(--raw-forest);
+      --dark-surface: var(--raw-forest-2);
+      --dark-ink: var(--raw-alabaster);
+      --dark-muted: var(--raw-muted-dark);
+      --dark-rule: var(--raw-rule-dark);
+
+      /* Dynamic Sunlight Variables */
+      --sun-tint: rgba(235, 195, 140, 0.16);
+      --sun-sky-1: #EFE7D8;
+      --sun-sky-2: #DFD2BA;
+      --sun-shadow-x: 24px;
+      --sun-orb-x: 68%;
+      --sun-orb-y: 26%;
+      --sun-orb-col: #E8A658;
+
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Archivo", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-sun="dawn"] {
+      --sun-tint: rgba(214, 130, 108, 0.18);
+      --sun-sky-1: #E9DDD7;
+      --sun-sky-2: #C9A9A0;
+      --sun-shadow-x: 48px;
+      --sun-orb-x: 24%;
+      --sun-orb-y: 44%;
+      --sun-orb-col: #D96C4A;
+    }
+    html[data-sun="dusk"] {
+      --sun-tint: rgba(88, 92, 128, 0.22);
+      --sun-sky-1: #232A34;
+      --sun-sky-2: #15181C;
+      --sun-shadow-x: -44px;
+      --sun-orb-x: 78%;
+      --sun-orb-y: 52%;
+      --sun-orb-col: #C76838;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3.4vw, 3rem);
+    }
+
+    /* Fixed Architectural Elevation Ruler */
+    .elevation-gauge {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      mix-blend-mode: difference;
+      color: var(--raw-alabaster);
+    }
+    .gauge-track {
+      width: 2px;
+      height: 120px;
+      background: rgba(244, 240, 232, 0.25);
+      position: relative;
+    }
+    .gauge-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: var(--accent);
+    }
+
+    /* Sticky Masthead */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 240, 232, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar-row {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 0.48rem 0.9rem;
+      background: var(--ink);
+      color: var(--bg);
+      transition: background 180ms ease;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--raw-white); }
+
+    /* Hero Band with Daylight Study */
+    .hero {
+      position: relative;
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
+      background: linear-gradient(140deg, var(--bg) 0%, var(--bg) 52%, var(--sun-tint) 100%);
+      transition: background 600ms var(--ease-out);
+    }
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .sun-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .sun-btn {
+      padding: 0.36rem 0.78rem;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      transition: all 180ms ease;
+    }
+    .sun-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: end;
+    }
+    .hero-left { grid-column: 1 / span 7; }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-size: clamp(3.3rem, 7.8vw, 7.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+    }
+    .hero-sub {
+      margin: 1.75rem 0 2.15rem;
+      font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+      color: var(--muted);
+      max-width: 44ch;
+      line-height: 1.6;
+    }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-mag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.55rem;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform 220ms var(--ease-out), background 180ms ease, border-color 180ms ease;
+    }
+    .btn-mag:hover { background: var(--accent); border-color: var(--accent); color: var(--raw-white); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+
+    /* Hero Architectural Daylight Plate */
+    .hero-right { grid-column: 8 / -1; }
+    .daylight-plate {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-height: 560px;
+      width: 100%;
+      border: 1px solid var(--ink);
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--sun-sky-1), var(--sun-sky-2));
+      transition: background 650ms var(--ease-out);
+    }
+    .sun-orb {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      left: var(--sun-orb-x);
+      top: var(--sun-orb-y);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, var(--sun-orb-col) 0%, rgba(232, 166, 88, 0.1) 68%, transparent 100%);
+      transition: left 750ms var(--ease-out), top 750ms var(--ease-out), background 650ms ease;
+    }
+    .arch-monolith {
+      position: absolute;
+      bottom: 52px;
+      left: 16%;
+      width: 44%;
+      height: 62%;
+      background: #1C1A17;
+      box-shadow: var(--sun-shadow-x) 18px 42px rgba(21, 19, 17, 0.28);
+      transition: box-shadow 700ms var(--ease-out);
+    }
+    .arch-colonnade {
+      position: absolute;
+      bottom: 52px;
+      right: 12%;
+      width: 34%;
+      height: 46%;
+      background: #EAE3D5;
+      border: 1px solid #151311;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 12px 10px 0;
+    }
+    .arch-colonnade span { background: rgba(21, 19, 17, 0.78); display: block; height: 100%; }
+    .arch-horizon {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: #F4F0E8;
+      border-top: 1px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* Sticky Horizontal Scroll-Scrubbed Works Filmstrip */
+    .works-scroll-wrap {
+      position: relative;
+      height: 220vh;
+      border-bottom: 1px solid var(--rule);
+    }
+    .works-sticky {
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .works-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+    .h2-serif {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+
+    .filmstrip-track {
+      display: flex;
+      gap: 1.75rem;
+      padding-left: clamp(1.25rem, 3.4vw, 3rem);
+      padding-right: clamp(2rem, 6vw, 6rem);
+      will-change: transform;
+    }
+    .project-plate {
+      flex: 0 0 min(460px, 82vw);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: opacity 220ms ease, border-color 220ms ease, transform 240ms var(--ease-out);
+    }
+    .filmstrip-track:hover .project-plate:not(:hover) { opacity: 0.45; }
+    .project-plate:hover { border-color: var(--ink); transform: translateY(-4px); }
+    .plate-art {
+      aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .plate-art svg { width: 100%; height: 100%; display: block; }
+    .plate-info { padding: 1.3rem 1.4rem 1.5rem; }
+    .plate-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .plate-info h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.08;
+    }
+    .plate-info p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Interactive Material & Acoustic Tactile Lab */
+    .material-section {
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    .mat-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: center;
+      margin-top: 2.5rem;
+    }
+    .mat-stage {
+      border: 1px solid var(--ink);
+      aspect-ratio: 16 / 11;
+      position: relative;
+      overflow: hidden;
+      background: #1C1A17;
+    }
+    .mat-stage canvas { width: 100%; height: 100%; display: block; }
+    .mat-badge {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(21, 19, 17, 0.85);
+      color: #F4F0E8;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.75rem;
+    }
+
+    .mat-swatches {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+    .mat-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0.95rem 1.15rem;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      cursor: pointer;
+      text-align: left;
+      transition: all 180ms var(--ease-out);
+    }
+    .mat-btn:hover { border-color: var(--ink); }
+    .mat-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .mat-dot {
+      width: 22px;
+      height: 22px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .mat-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .mat-spec-cell { background: var(--bg); padding: 1rem; }
+    .mat-spec-cell span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .mat-spec-cell strong {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    /* Sticky Stacking Manifesto Chapters */
+    .manifesto-wrap {
+      padding: clamp(4rem, 8vw, 6.5rem) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .stack-container {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+    .stack-card {
+      position: sticky;
+      top: calc(84px + var(--i) * 18px);
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      padding: clamp(2rem, 4vw, 3.25rem);
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 2rem;
+      align-items: start;
+      box-shadow: 0 12px 30px rgba(21, 19, 17, 0.06);
+    }
+    .stack-card--dark {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-color: var(--dark-rule);
+    }
+    .stack-card--accent {
+      background: var(--accent);
+      color: var(--raw-white);
+      border-color: var(--raw-kiln-deep);
+    }
+    .stack-num {
+      font-family: var(--font-serif);
+      font-size: 3.4rem;
+      line-height: 0.9;
+      font-style: italic;
+    }
+    .stack-card h3 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.06;
+    }
+    .stack-card p {
+      margin: 0;
+      max-width: 58ch;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      opacity: 0.86;
+    }
+
+    /* Peak-End Finale: Dark Forest Commission Estimator */
+    .commission-band {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: clamp(4.5rem, 9vw, 8rem) 0;
+    }
+    .comm-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .comm-title {
+      margin: 0 0 1.25rem;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 5.8vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+    .comm-title em { font-style: italic; color: var(--accent); }
+    .comm-lead {
+      margin: 0;
+      color: var(--dark-muted);
+      max-width: 40ch;
+      line-height: 1.65;
+    }
+
+    .estimator-panel {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-rule);
+      padding: clamp(1.5rem, 3vw, 2.4rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .est-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dark-muted);
+      margin-bottom: 0.55rem;
+    }
+    .est-chips { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .est-chip {
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--dark-rule);
+      background: transparent;
+      color: var(--dark-ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .est-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--raw-white);
+    }
+    .est-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .est-output {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--dark-rule);
+      border: 1px solid var(--dark-rule);
+    }
+    .est-out-cell { background: var(--dark-bg); padding: 1.15rem; }
+    .est-out-cell span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--dark-muted);
+      margin-bottom: 0.35rem;
+    }
+    .est-out-cell strong {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+    .phase-bar {
+      display: flex;
+      gap: 4px;
+      height: 8px;
+    }
+    .phase-bar span { display: block; height: 100%; background: var(--accent); opacity: 0.35; }
+    .phase-bar span:nth-child(1) { flex: 1.2; opacity: 1; }
+    .phase-bar span:nth-child(2) { flex: 1.6; opacity: 0.75; }
+    .phase-bar span:nth-child(3) { flex: 2.2; opacity: 0.55; }
+    .phase-bar span:nth-child(4) { flex: 1; opacity: 0.35; }
+
+    /* Case-Study Modal */
+    .case-dialog {
+      width: min(740px, calc(100vw - 2rem));
+      max-height: 88vh;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0;
+      overflow: hidden;
+    }
+    .case-dialog::backdrop { background: rgba(17, 21, 19, 0.72); }
+    .case-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .case-body { padding: 1.75rem; overflow-y: auto; max-height: calc(88vh - 54px); }
+    .case-body h3 { font-family: var(--font-serif); font-weight: 400; font-size: 2.4rem; margin: 0 0 0.5rem; line-height: 1; }
+    .case-art { border: 1px solid var(--ink); aspect-ratio: 16 / 9; margin-bottom: 1.4rem; overflow: hidden; }
+    .case-art svg { width: 100%; height: 100%; display: block; }
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin-top: 1.25rem;
+    }
+    .case-m { background: var(--surface); padding: 0.9rem; }
+    .case-m span { display: block; font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; color: var(--muted); }
+    .case-m strong { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; }
+
+    footer {
+      background: var(--dark-bg);
+      color: var(--dark-muted);
+      border-top: 1px solid var(--dark-rule);
+      padding: 1.75rem 0 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .footer-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    @media (max-width: 980px) {
+      .hero-left, .hero-right { grid-column: 1 / -1; }
+      .daylight-plate { max-height: 360px; }
+      .works-scroll-wrap { height: auto; }
+      .works-sticky { position: static; height: auto; padding: 3.5rem 0; }
+      .filmstrip-track { overflow-x: auto; transform: none !important; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+      .project-plate { scroll-snap-align: start; }
+      .mat-grid, .comm-grid { grid-template-columns: 1fr; }
+      .stack-card { grid-template-columns: 1fr; gap: 0.75rem; position: static; }
+      .elevation-gauge { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nav a:not(.nav-cta) { display: none; }
+      .mat-specs, .est-output, .case-metrics { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+      .works-scroll-wrap { height: auto; }
+      .works-sticky { position: static; height: auto; padding: 3.5rem 0; }
+      .filmstrip-track { overflow-x: auto; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="elevation-gauge" aria-hidden="true">
+    <span id="elev-read">00m</span>
+    <div class="gauge-track"><div class="gauge-fill" id="gauge-fill"></div></div>
+    <span>100m</span>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>KOVA Atelier</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#works">Works</a>
+        <a href="#materials">Materials</a>
+        <a href="#manifesto">Ethos</a>
+        <a class="nav-cta" href="#commission">Inquire →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with Live Daylight Study -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top-meta">
+          <span>Kyoto · Penang · Spatial Architecture</span>
+          <div class="sun-switch" role="group" aria-label="Daylight study">
+            <button type="button" class="sun-btn" data-sun="dawn" aria-pressed="false">Dawn</button>
+            <button type="button" class="sun-btn" data-sun="noon" aria-pressed="true">Noon</button>
+            <button type="button" class="sun-btn" data-sun="dusk" aria-pressed="false">Dusk</button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1 class="hero-title">Spaces shaped by <em>quiet</em> gravity.</h1>
+            <p class="hero-sub">
+              We design daylight residences, tactile exhibition pavilions, and cast-bronze hardware calibrated to age honestly over decades—not launch cycles.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-mag" href="#works" data-magnetic>Explore Selected Works ↓</a>
+              <a class="btn-mag btn-ghost" href="#materials" data-magnetic>Open Material Lab</a>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="daylight-plate" aria-label="Interactive architectural sunlight elevation study">
+              <div class="sun-orb" aria-hidden="true"></div>
+              <div class="arch-monolith" aria-hidden="true"></div>
+              <div class="arch-colonnade" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="arch-horizon">
+                <span>Sun Study // <strong id="sun-label">12:00 Noon</strong></span>
+                <span>Elevation 01</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Scrubbed Horizontal Selected Works Filmstrip -->
+    <section class="works-scroll-wrap" id="works" aria-label="Selected architectural works">
+      <div class="works-sticky">
+        <div class="wrap works-header">
+          <div>
+            <span class="kicker">01 — Selected Monographs</span>
+            <h2 class="h2-serif">Scroll to traverse the archive</h2>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);">Click any plate for full specs →</span>
+        </div>
+        <div class="filmstrip-track" id="filmstrip-track"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Material & Acoustic Tactile Lab -->
+    <section class="material-section" id="materials" aria-labelledby="mat-heading">
+      <div class="wrap">
+        <span class="kicker">02 — Material &amp; Acoustic Lab</span>
+        <h2 class="h2-serif" id="mat-heading">Surface honesty you can measure</h2>
+
+        <div class="mat-grid">
+          <div class="mat-stage">
+            <canvas id="material-canvas" aria-hidden="true"></canvas>
+            <div class="mat-badge" id="mat-badge">Board-Formed Limestone</div>
+          </div>
+
+          <div>
+            <div class="mat-swatches" id="mat-swatches" role="group" aria-label="Select architectural material"></div>
+            <div class="mat-specs">
+              <div class="mat-spec-cell"><span>Acoustic NRC</span><strong id="spec-nrc">0.18</strong></div>
+              <div class="mat-spec-cell"><span>Reflectance</span><strong id="spec-lrv">58%</strong></div>
+              <div class="mat-spec-cell"><span>Lifecycle</span><strong id="spec-life">120 yr</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Stacking Manifesto -->
+    <section class="manifesto-wrap" id="manifesto" aria-labelledby="ethos-heading">
+      <div class="wrap">
+        <span class="kicker">03 — Practice Principles</span>
+        <h2 class="h2-serif" id="ethos-heading">Why our rooms feel calm</h2>
+
+        <div class="stack-container">
+          <article class="stack-card" style="--i:0">
+            <span class="stack-num">01</span>
+            <div>
+              <h3>Light before ornament</h3>
+              <p>Before selecting a single fixture, we model seasonal sun azimuths so shadows carve quiet rhythm across limestone, plaster, and raw timber from sunrise to dusk.</p>
+            </div>
+          </article>
+          <article class="stack-card stack-card--dark" style="--i:1">
+            <span class="stack-num">02</span>
+            <div>
+              <h3>Weight carries trust</h3>
+              <p>Human perception judges craft subconsciously in milliseconds. Solid bronze handles, thick acoustic walls, and crisp typographic spacing signal permanence without shouting.</p>
+            </div>
+          </article>
+          <article class="stack-card stack-card--accent" style="--i:2">
+            <span class="stack-num">03</span>
+            <div>
+              <h3>Restraint invites curiosity</h3>
+              <p>Removing decorative noise leaves room for one unforgettable focal moment per view—pulling visitors naturally forward to explore the next room, plate, or detail.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peak-End Finale: Dark Forest Commission Estimator -->
+    <section class="commission-band" id="commission" aria-labelledby="comm-heading">
+      <div class="wrap comm-grid">
+        <div>
+          <span class="kicker">04 — Commission Desk</span>
+          <h2 class="comm-title" id="comm-heading">Let's shape something that <em>outlasts</em> trends.</h2>
+          <p class="comm-lead">
+            Accepting two new commissions for the 2027 cycle. Estimate scope and studio timeline below, then request a private briefing packet.
+          </p>
+        </div>
+
+        <div class="estimator-panel">
+          <div>
+            <span class="est-label">Project Typology</span>
+            <div class="est-chips" role="group" aria-label="Typology">
+              <button type="button" class="est-chip" data-type="pavilion" aria-pressed="true">Cultural Pavilion</button>
+              <button type="button" class="est-chip" data-type="residence" aria-pressed="false">Private Residence</button>
+              <button type="button" class="est-chip" data-type="interior" aria-pressed="false">Flagship Interior</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="est-label">Floor Area: <strong id="area-val" style="color:var(--dark-ink);">420 m²</strong></span>
+            <input type="range" class="est-range" id="area-range" min="120" max="1200" step="20" value="420" />
+          </div>
+
+          <div class="est-output">
+            <div class="est-out-cell">
+              <span>Estimated Timeline</span>
+              <strong id="est-months">11 mo</strong>
+            </div>
+            <div class="est-out-cell">
+              <span>Design Fee Band</span>
+              <strong id="est-fee">$48k</strong>
+            </div>
+          </div>
+
+          <div>
+            <span class="est-label">Phase Cadence — Concept · Schematic · Fabrication · Handover</span>
+            <div class="phase-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <button type="button" class="btn-mag" id="comm-submit-btn" style="justify-content:center;background:var(--dark-ink);color:var(--dark-bg);" data-magnetic>
+            Request Private Briefing →
+          </button>
+          <div id="comm-status" role="status" aria-live="polite" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--dark-muted);min-height:1.2em;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-title">
+    <div class="case-head">
+      <span id="case-kicker">MONOGRAPH</span>
+      <button type="button" id="case-close" style="background:none;border:0;cursor:pointer;">Close ×</button>
+    </div>
+    <div class="case-body">
+      <div class="case-art" id="case-art"></div>
+      <h3 id="case-title"></h3>
+      <p id="case-desc" style="color:var(--muted);line-height:1.65;"></p>
+      <div class="case-metrics" id="case-metrics"></div>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>WebDesignStudio — Style #03: Kinetic Atelier (Flagship)</span>
+      <span>Fraunces · Archivo · IBM Plex Mono</span>
+      <span>#F4F0E8 / #151311 / #B84422</span>
+    </div>
+  </footer>
+
+  <script>
+    /* Elevation Gauge + Horizontal Scroll-Scrubbed Filmstrip */
+    const gaugeFill = document.getElementById('gauge-fill');
+    const elevRead = document.getElementById('elev-read');
+    const worksWrap = document.getElementById('works');
+    const track = document.getElementById('filmstrip-track');
+
+    function updateScrollFX() {
+      const scrollY = window.scrollY;
+      const maxDoc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, scrollY / maxDoc));
+      gaugeFill.style.height = `${pct * 100}%`;
+      elevRead.textContent = `${String(Math.round(pct * 100)).padStart(2, '0')}m`;
+
+      if (window.innerWidth > 980 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const rect = worksWrap.getBoundingClientRect();
+        const scrollable = Math.max(1, worksWrap.offsetHeight - window.innerHeight);
+        const prog = Math.min(1, Math.max(0, -rect.top / scrollable));
+        const maxShift = Math.max(0, track.scrollWidth - window.innerWidth + 64);
+        track.style.transform = `translate3d(${-(prog * maxShift).toFixed(1)}px, 0, 0)`;
+      } else {
+        track.style.transform = '';
+      }
+    }
+    window.addEventListener('scroll', updateScrollFX, { passive: true });
+    window.addEventListener('resize', updateScrollFX);
+
+    /* Daylight Study Switcher */
+    const sunLabels = { dawn: '06:45 Dawn', noon: '12:00 Noon', dusk: '18:50 Dusk' };
+    document.querySelectorAll('.sun-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.sun;
+        document.documentElement.dataset.sun = mode;
+        document.getElementById('sun-label').textContent = sunLabels[mode];
+        document.querySelectorAll('.sun-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    /* Magnetic Buttons */
+    document.querySelectorAll('[data-magnetic]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.14).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.18).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+
+    /* Selected Works Filmstrip Plates */
+    const PROJECTS = [
+      {
+        num: '01', loc: 'Kyoto, JP', year: '2026', title: 'Kamo River Tea House',
+        sub: 'Charred cedar sanctuary cantilevering over basalt stones',
+        desc: 'Designed around a single north-facing aperture capturing reflected river shimmer across hand-troweled clay plaster walls.',
+        metrics: [['Floor Area', '185 m²'], ['Carbon', '−42%'], ['Build Time', '7 mo']],
+        svg: `<svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#E3DAC8"/><rect y="210" width="480" height="90" fill="#2A302C"/><rect x="70" y="96" width="310" height="114" fill="#181512"/><rect x="92" y="118" width="120" height="72" fill="#E8A658" fill-opacity="0.82"/><line x1="40" y1="96" x2="420" y2="96" stroke="#181512" stroke-width="8"/><circle cx="385" cy="64" r="24" fill="#B84422"/></svg>`
+      },
+      {
+        num: '02', loc: 'Penang, MY', year: '2026', title: 'Courtyard Kiln Gallery',
+        sub: 'Perforated terracotta screens cooling tropical monsoon wind',
+        desc: 'Passive thermal masonry drops interior midday temperatures by 5.4°C while painting crisp geometric shadow grids across lime floors.',
+        metrics: [['Floor Area', '640 m²'], ['Cooling Drop', '−5.4°C'], ['Bricks Fired', '14,200']],
+        svg: `<svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#F0E8DA"/><rect x="52" y="42" width="376" height="216" fill="#B84422"/><g fill="#F0E8DA">${Array.from({length:6},(_,r)=>Array.from({length:10},(_,c)=>`<rect x="${74+c*34}" y="${64+r*30}" width="18" height="16"/>`).join('')).join('')}</g></svg>`
+      },
+      {
+        num: '03', loc: 'Zurich, CH', year: '2025', title: 'Helvetia Listening Room',
+        sub: 'Fluted walnut acoustics calibrated for analog vinyl playback',
+        desc: 'CNC-milled timber ribs scatter standing low-frequency waves evenly, delivering a 0.38s reverberation time tuned for chamber recordings.',
+        metrics: [['RT60 Decay', '0.38 s'], ['Area', '210 m²'], ['Timber', 'FSC Walnut']],
+        svg: `<svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#151311"/>${Array.from({length:18},(_,i)=>`<rect x="${30+i*24}" y="${30}" width="12" height="${240}" fill="${i===9?'#B84422':'#2D2824'}"/>`).join('')}<circle cx="240" cy="150" r="56" stroke="#F4F0E8" stroke-width="2" fill="none"/></svg>`
+      },
+      {
+        num: '04', loc: 'Oslo, NO', year: '2025', title: 'Fjord Horizon Observatory',
+        sub: 'Cantilevered steel frame anchored directly to granite bedrock',
+        desc: 'Zero concrete excavation—twelve stainless rock pins suspend a serene viewing room directly above winter tide lines.',
+        metrics: [['Elevation', '+18 m'], ['Span', '14.5 m'], ['Anchors', '12 pins']],
+        svg: `<svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="300" fill="#D8DCE0"/><rect y="180" width="480" height="120" fill="#1A2426"/><path d="M0 210L160 150L310 210L480 165V300H0Z" fill="#111513"/><rect x="170" y="96" width="230" height="58" fill="#F4F0E8" stroke="#111513" stroke-width="2"/><rect x="190" y="110" width="170" height="30" fill="#B84422"/></svg>`
+      }
+    ];
+
+    const caseDialog = document.getElementById('case-dialog');
+    PROJECTS.forEach((p) => {
+      const card = document.createElement('article');
+      card.className = 'project-plate';
+      card.tabIndex = 0;
+      card.innerHTML = `
+        <div class="plate-art">${p.svg}</div>
+        <div class="plate-info">
+          <div class="plate-meta-row"><span>${p.num} · ${p.loc}</span><span>${p.year}</span></div>
+          <h3>${p.title}</h3>
+          <p>${p.sub}</p>
+        </div>
+      `;
+      const open = () => {
+        document.getElementById('case-kicker').textContent = `MONOGRAPH ${p.num} — ${p.loc}`;
+        document.getElementById('case-title').textContent = p.title;
+        document.getElementById('case-desc').textContent = p.desc;
+        document.getElementById('case-art').innerHTML = p.svg;
+        document.getElementById('case-metrics').innerHTML = p.metrics.map(([k, v]) => `<div class="case-m"><span>${k}</span><strong>${v}</strong></div>`).join('');
+        caseDialog.showModal();
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      track.appendChild(card);
+    });
+    document.getElementById('case-close').addEventListener('click', () => caseDialog.close());
+    caseDialog.addEventListener('click', (e) => { if (e.target === caseDialog) caseDialog.close(); });
+
+    /* Procedural Material & Acoustic Tactile Lab */
+    const MATERIALS = [
+      { id: 'limestone', name: 'Board-Formed Limestone', color: '#D6CEBE', base: [214, 206, 190], nrc: '0.18', lrv: '58%', life: '120 yr', grain: 'horizontal' },
+      { id: 'cedar', name: 'Charred Sugi Cedar', color: '#24201C', base: [36, 32, 28], nrc: '0.32', lrv: '9%', life: '80 yr', grain: 'vertical' },
+      { id: 'bronze', name: 'Oxidized Architectural Bronze', color: '#6E5038', base: [110, 80, 56], nrc: '0.06', lrv: '24%', life: '150 yr', grain: 'brushed' },
+      { id: 'terracotta', name: 'Kiln-Fired Terracotta', color: '#B84422', base: [184, 68, 34], nrc: '0.22', lrv: '31%', life: '100 yr', grain: 'speckle' }
+    ];
+    const matCanvas = document.getElementById('material-canvas');
+    const mctx = matCanvas.getContext('2d');
+    const matSwatches = document.getElementById('mat-swatches');
+
+    function drawMaterial(mat) {
+      const w = 640, h = 440;
+      matCanvas.width = w; matCanvas.height = h;
+      const [r, g, b] = mat.base;
+      const grad = mctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, `rgb(${Math.min(255,r+20)},${Math.min(255,g+20)},${Math.min(255,b+18)})`);
+      grad.addColorStop(1, `rgb(${Math.max(0,r-24)},${Math.max(0,g-24)},${Math.max(0,b-22)})`);
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 1600; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const shade = Math.random() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.09)';
+        mctx.fillStyle = shade;
+        if (mat.grain === 'horizontal') mctx.fillRect(0, y, w, 1 + Math.random() * 2);
+        else if (mat.grain === 'vertical') mctx.fillRect(x, 0, 1 + Math.random() * 3, h);
+        else if (mat.grain === 'brushed') mctx.fillRect(x, y, 28 + Math.random() * 44, 1);
+        else mctx.fillRect(x, y, 2 + Math.random() * 3, 2 + Math.random() * 3);
+      }
+      document.getElementById('mat-badge').textContent = mat.name;
+      document.getElementById('spec-nrc').textContent = mat.nrc;
+      document.getElementById('spec-lrv').textContent = mat.lrv;
+      document.getElementById('spec-life').textContent = mat.life;
+    }
+
+    MATERIALS.forEach((mat, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mat-btn';
+      btn.setAttribute('aria-pressed', String(idx === 0));
+      btn.innerHTML = `<span>${mat.name}</span><span class="mat-dot" style="background:${mat.color}"></span>`;
+      btn.addEventListener('click', () => {
+        matSwatches.querySelectorAll('.mat-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        drawMaterial(mat);
+      });
+      matSwatches.appendChild(btn);
+    });
+    drawMaterial(MATERIALS[0]);
+
+    /* Commission Estimator */
+    const typeMult = { pavilion: 1.35, residence: 1.1, interior: 0.85 };
+    let selectedType = 'pavilion';
+    const areaRange = document.getElementById('area-range');
+    function updateEst() {
+      const area = Number(areaRange.value);
+      const mult = typeMult[selectedType];
+      const months = Math.max(5, Math.round((area / 62) * mult + 3));
+      const fee = Math.round((area * 88 * mult) / 1000);
+      document.getElementById('area-val').textContent = `${area} m²`;
+      document.getElementById('est-months').textContent = `${months} mo`;
+      document.getElementById('est-fee').textContent = `$${fee}k`;
+    }
+    document.querySelectorAll('.est-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedType = btn.dataset.type;
+        document.querySelectorAll('.est-chip').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        updateEst();
+      });
+    });
+    areaRange.addEventListener('input', updateEst);
+    document.getElementById('comm-submit-btn').addEventListener('click', () => {
+      document.getElementById('comm-status').textContent = `Brief packet prepared for a ${areaRange.value} m² ${selectedType} (${document.getElementById('est-months').textContent}). Reply within 48 hours.`;
+    });
+
+    updateScrollFX();
+    updateEst();
+  </script>
+</body>
+</html>

@@ -1,18 +1,18 @@
 # WebDesignStudio — Studio Design Rules & Version
 
-- **Studio Version**: `0.3.1`
+- **Studio Version**: `1.0.0`
 - **Last Updated**: `2026-12-21`
 - **Owner**: Irfan — Personal Website Preferences & Portfolio Studio
 
 ## Studio Aesthetic (Dashboard & Docs)
-The gallery dashboard itself stays deliberately neutral so individual designs take center stage:
-- **Canvas**: `#F6F5F1` (warm neutral stone)
-- **Card Surface**: `#FFFFFF`
-- **Primary Ink**: `#161615`
-- **Muted Ink**: `#595752`
-- **Rule / Hairline**: `#DCD8CE`
-- **Accent Hover**: `#C53018`
-- **Fonts**: `Inter` (UI) + `JetBrains Mono` (metadata, hex codes, prompts)
+The gallery dashboard (`ARCHIV.01`) is a dark architectural museum shell built to frame every template with dramatic restraint:
+- **Canvas**: `#0B0B0D` (deep espresso obsidian)
+- **Card Surface**: `#121216`
+- **Primary Ink**: `#F2EFE9` (warm bone paper)
+- **Muted Ink**: `#A4A098`
+- **Rule / Hairline**: `rgba(242, 239, 233, 0.12)`
+- **Accent**: `#E0532C` (vermilion signal, paired with `#0B0B0D` ink at `5.1:1`)
+- **Fonts**: `Syne` (display) + `Instrument Serif` (editorial italics) + `IBM Plex Mono` (coordinates, tokens, prompts)
 
 ## Architectural Invariants
 1. **Zero build pipeline**: Plain HTML, CSS, JS, JSON, and Markdown—anyone can double-click `start-dashboard.bat` and browse instantly.

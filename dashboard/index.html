@@ -3,63 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebDesignStudio — Preferences &amp; Design Gallery</title>
+  <title>ARCHIV.01 — Irfan's WebDesignStudio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="studio-header">
-    <div class="wrap header-row">
-      <div>
-        <div class="eyebrow">PERSONAL WEBSITE PREFERENCES STORAGE</div>
-        <h1>WebDesignStudio</h1>
-        <p class="subtitle">Curated visual styles, verified palettes, live single-file demos, and reusable prompts.</p>
-      </div>
-      <div class="header-stats">
-        <div class="stat-box">
-          <span class="stat-label">Designs</span>
-          <strong class="stat-value" id="design-count">0</strong>
-        </div>
-        <a class="portfolio-link" href="../portfolio-studio/index.html">Portfolio Studio →</a>
-      </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Minimal Architectural Masthead -->
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>ARCHIV<em class="serif-em">.01</em></span>
+      </a>
+      <nav class="top-nav" aria-label="Studio navigation">
+        <a href="#collection">Collection</a>
+        <a href="../portfolio-studio/index.html">Portfolio Studio ↗</a>
+        <span class="edition-pill"><span class="live-dot" aria-hidden="true"></span>v1.0.0 — <span id="nav-count">0</span> Plates</span>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="toolbar" aria-label="Search and filter designs">
-      <label class="search-wrap" for="search-input">
-        <span class="sr-only">Search designs</span>
-        <input id="search-input" type="search" placeholder="Search by style, name, tag, or font..." autocomplete="off" />
-      </label>
-      <div class="tag-bar" id="tag-bar" role="group" aria-label="Filter by tag"></div>
+  <main id="top">
+    <!-- Dramatic Editorial Hero -->
+    <section class="hero wrap">
+      <div class="hero-meta">
+        <span>Irfan Syahmi — Personal Design Museum</span>
+        <span>Zero-Build Archive · Git-Backed</span>
+      </div>
+      <div class="hero-grid">
+        <h1 class="hero-title">
+          Interfaces built to be <em class="serif-em">felt</em>, not scrolled past.
+        </h1>
+        <div class="hero-aside">
+          <p class="hero-lead">
+            A curated museum of art-directed websites, tactile shaders, kinetic typography, and reusable prompts engineered to kill generic AI design.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-mag btn-primary" href="#collection" data-magnetic>
+              <span>Explore Collection ↓</span>
+            </a>
+            <button class="btn-mag btn-ghost" type="button" id="open-featured-btn" data-magnetic>
+              <span>Inspect Flagship</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <div id="status-banner" class="status-banner" hidden></div>
-    <section class="gallery-grid" id="gallery-grid" aria-live="polite"></section>
+    <!-- Controls Bar -->
+    <section class="controls-band" id="collection" aria-label="Collection controls">
+      <div class="wrap controls-row">
+        <div class="search-field">
+          <span class="search-prefix" aria-hidden="true">/</span>
+          <input id="search-input" type="search" placeholder="Search style, font, mood, or tag..." autocomplete="off" />
+        </div>
+
+        <div class="tag-bar" id="tag-bar" role="group" aria-label="Filter by tag"></div>
+
+        <div class="view-toggle" role="group" aria-label="Layout view">
+          <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">Exhibition</button>
+          <button type="button" class="view-btn" data-view="ledger" aria-pressed="false">Ledger</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div id="status-banner" class="status-banner" hidden></div>
+    </div>
+
+    <!-- Exhibition Grid View -->
+    <section class="wrap collection-section" id="exhibition-view" aria-live="polite">
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- Ledger Index View -->
+    <section class="wrap collection-section" id="ledger-view" hidden>
+      <div class="ledger-table" id="ledger-table"></div>
+    </section>
+
+    <!-- Floating Hover Preview for Ledger View -->
+    <div class="ledger-float-preview" id="ledger-float" aria-hidden="true">
+      <iframe id="ledger-float-frame" title="Hover preview" tabindex="-1"></iframe>
+    </div>
   </main>
 
-  <dialog id="prompt-dialog" class="prompt-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-head">
-      <div>
-        <span class="dialog-kicker" id="dialog-style">STYLE PROMPT</span>
-        <h2 id="dialog-title">Reusable Prompt</h2>
+  <!-- Full-Screen Interactive Inspector Theater -->
+  <dialog id="inspector-dialog" class="inspector-dialog" aria-labelledby="insp-title">
+    <div class="insp-topbar">
+      <div class="insp-identity">
+        <span class="insp-kicker" id="insp-style">STYLE</span>
+        <h2 id="insp-title">Template Inspector</h2>
       </div>
-      <div class="dialog-actions">
-        <button id="copy-prompt-btn" class="btn btn-primary" type="button">Copy Prompt</button>
-        <button id="close-dialog-btn" class="btn btn-ghost" type="button" aria-label="Close">Close</button>
+
+      <div class="insp-mode-tabs" role="tablist" aria-label="Inspector mode">
+        <button type="button" class="insp-tab active" data-tab="preview" role="tab" aria-selected="true">Live Preview</button>
+        <button type="button" class="insp-tab" data-tab="prompt" role="tab" aria-selected="false">Prompt &amp; Tokens</button>
+      </div>
+
+      <div class="insp-right">
+        <div class="vp-switcher" id="vp-switcher" role="group" aria-label="Viewport width">
+          <button type="button" class="vp-btn active" data-vp="100%" aria-pressed="true" title="Desktop">Desktop</button>
+          <button type="button" class="vp-btn" data-vp="768px" aria-pressed="false" title="Tablet">768</button>
+          <button type="button" class="vp-btn" data-vp="375px" aria-pressed="false" title="Mobile">375</button>
+        </div>
+        <a class="btn-small btn-primary" id="insp-open-ext" href="#" target="_blank" rel="noopener">Full Tab ↗</a>
+        <button type="button" class="btn-small btn-ghost" id="insp-close-btn" aria-label="Close inspector">Esc ×</button>
       </div>
     </div>
-    <pre class="prompt-body" id="prompt-body">Loading prompt...</pre>
+
+    <div class="insp-body">
+      <div class="insp-pane insp-pane-preview" id="insp-preview-pane">
+        <div class="vp-stage" id="vp-stage">
+          <iframe id="insp-iframe" title="Live template preview"></iframe>
+        </div>
+      </div>
+
+      <div class="insp-pane insp-pane-prompt" id="insp-prompt-pane" hidden>
+        <div class="prompt-sidebar">
+          <div>
+            <span class="meta-label">Purpose</span>
+            <p id="insp-purpose" class="meta-val"></p>
+          </div>
+          <div>
+            <span class="meta-label">Typography</span>
+            <div id="insp-fonts" class="chip-stack"></div>
+          </div>
+          <div>
+            <span class="meta-label">Color Tokens (click to copy)</span>
+            <div id="insp-swatches" class="swatch-stack"></div>
+          </div>
+          <div>
+            <span class="meta-label">CSS Root Snippet</span>
+            <pre class="css-snippet" id="insp-css-vars"></pre>
+          </div>
+        </div>
+        <div class="prompt-main">
+          <div class="prompt-main-head">
+            <span class="meta-label">Reusable Prompt</span>
+            <button type="button" class="btn-small btn-primary" id="copy-prompt-btn">Copy Prompt</button>
+          </div>
+          <pre class="prompt-code" id="prompt-body">Loading prompt...</pre>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <footer class="studio-footer">
     <div class="wrap footer-row">
-      <span>Add new designs in <code>designs/[slug]/</code> and list the folder name in <code>dashboard/designs-list.json</code>.</span>
-      <span>Git-backed • Zero build step</span>
+      <div class="footer-brand">ARCHIV<em class="serif-em">.01</em> — WebDesignStudio</div>
+      <div class="footer-meta">Add plates in <code>designs/[slug]/</code> · Update <code>dashboard/designs-list.json</code></div>
+      <a href="#top" class="back-top">Back to top ↑</a>
     </div>
   </footer>
 

@@ -3,18 +3,18 @@
 > Read this file at the start of every new chat to pick up seamlessly where we stopped.
 
 ## Last Completed
-- **v0.3.1 (2026-12-21)**: Fixed `Could not load gallery: Failed to fetch` in `dashboard/` and `start-dashboard.bat`:
-  - `start-dashboard.bat` now validates a real `python` / `py -3` / `npx` runtime (avoiding Windows Store `python.exe` stub traps) and delays browser launch by 2 seconds until the HTTP server is listening.
-  - Added `dashboard/designs-fallback.js` and updated `dashboard/script.js` with 1 automatic fetch retry (600ms) plus offline fallback metadata and a `Retry Live Load` button so cards always render cleanly even under `file://` or preview iframes.
-- **v0.3.0 (2026-12-21)**: Added **Style #02: `signal-monolith`** (`designs/signal-monolith/`, `.agents/skills/signal-monolith/SKILL.md`, and `knowledge/style-references/signal-monolith/`).
+- **v1.0.0 (2026-12-21)**: Major studio-wide redesign elevating the dashboard and all 3 templates to award-level craft:
+  - **Dashboard (`ARCHIV.01`)**: Dark museum shell (`Syne` + `Instrument Serif` + `IBM Plex Mono`), dynamic `ResizeObserver` 16:10 iframe scaling (zero clipping), Flagship full-width plate, **Exhibition** & **Ledger** views (with floating live preview), full-screen **Inspector Theater** (`Desktop / 768 / 375` switcher, `Live Preview` & `Prompt & Tokens` tabs, CSS snippet copy), cursor spotlight, magnetic CTAs, scroll progress bar.
+  - **Flagship Template #03 (`designs/kinetic-atelier/` — KOVA Atelier)**: `Fraunces` optical serif + `Archivo` + `IBM Plex Mono`, live `Dawn / Noon / Dusk` daylight study, elevation scroll gauge (`00m–100m`), scroll-scrubbed horizontal works filmstrip with click-to-open monograph drawers, procedural Material & Acoustic Lab, sticky stacking manifesto chapters, and interactive dark-forest Commission Estimator.
+  - **Upgraded Template #01 (`designs/swiss-editorial/`)**: Replaced generic `Space Grotesk` with `Instrument Serif` + `DM Sans` + `IBM Plex Mono`, added architectural elevation plates, cursor-following hover previews, and interactive spec drawer.
+  - **Upgraded Template #02 (`designs/signal-monolith/`)**: Replaced `Inter` + `JetBrains Mono` with `Bricolage Grotesque` + `IBM Plex Mono`, keeping all WebGL2 shaders (`SignalOrb`, `RefineFrame`), `GradientASCII`, `GhostFibers`, and `SlingButton`.
 
 ## Current State
-- **Studio Version**: `0.3.1`
-- **Completed Designs**: `2 / 33` (`swiss-editorial`, `signal-monolith`)
-- **Installed Skills**: `9`
-- **Git Status**: Committed locally on `main` (`v0.3.1`), ready to push `v0.3.0` + `v0.3.1` to `https://github.com/ifanshmy/Irfans-WebDesignStudio` when requested.
+- **Studio Version**: `1.0.0`
+- **Completed Designs**: `3 / 33` (`kinetic-atelier`, `signal-monolith`, `swiss-editorial`)
+- **Installed Skills**: `10`
+- **Git Status**: Committed locally on `main` (`v1.0.0`), ready to push to `https://github.com/ifanshmy/Irfans-WebDesignStudio` when requested.
 
 ## Recommended Next Steps
-1. **Push to GitHub** (`git push origin main`) so both PCs have `signal-monolith` and the dashboard fix.
-2. **Double-click `start-dashboard.bat`** to browse both live designs at `http://localhost:8080/dashboard/`.
-3. **Pick Style #03** from `knowledge/style-roadmap.md` or start a `portfolio-studio/` build via `irfan-website-builder`.
+1. **Push `v1.0.0` to GitHub** (`git push origin main`) and run `git pull` + `.\start-dashboard.bat` on your `C:\Users\irfan` PC.
+2. **Optional live browser inspection**: Enable Chrome remote debugging (`chrome://inspect/#remote-debugging`) if you'd like the browser subagent to capture screenshots and perform a second polish pass.

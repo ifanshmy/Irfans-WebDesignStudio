@@ -2,13 +2,13 @@
 
 Track every web aesthetic we want to explore, master, and store as a reusable style skill + live design.
 
-**Progress**: `2 / 33` completed
+**Progress**: `3 / 33` completed
 
 | # | Slug | Style Name | Family | Status | Skill | Design |
 | :-: | :--- | :--- | :--- | :---: | :---: | :---: |
-| 01 | `swiss-editorial` | Swiss Editorial | Editorial & Print | **Done** | Yes | Yes |
-| 02 | `signal-monolith` | Signal Monolith | Technical & Editorial | **Done** | Yes | Yes |
-| 03 | `japanese-minimal` | Japanese Minimal (Ma) | Minimal & Calm | Planned | — | — |
+| 01 | `swiss-editorial` | Swiss Editorial | Editorial & Print | **Done (v2)** | Yes | Yes |
+| 02 | `signal-monolith` | Signal Monolith | Technical & Editorial | **Done (v2)** | Yes | Yes |
+| 03 | `kinetic-atelier` | Kinetic Atelier | Editorial & Interactive | **Done** | Yes | Yes |
 | 04 | `bento-saas` | Bento Grid SaaS | Modern Product | Planned | — | — |
 | 05 | `neo-brutalism` | Neo-Brutalism | Bold & Graphic | Planned | — | — |
 | 06 | `bauhaus-geometric` | Bauhaus Geometric | Modernist | Planned | — | — |

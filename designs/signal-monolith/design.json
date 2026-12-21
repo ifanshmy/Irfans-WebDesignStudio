@@ -3,10 +3,10 @@
   "name": "Sonde Studio — Signal Monolith",
   "style": "Signal Monolith",
   "purpose": "Creative Engineering & Spatial Signal Studio",
-  "summary": "Stark obsidian-and-ice editorial grid fused with live GradientASCII horizon, WebGL2 SignalOrb & RefineFrame shaders, dotted fiber topography, and SlingButton physics.",
-  "description": "High-contrast monolithic minimalism inspired by European design-technology studios. Pairs stark light/dark polarity, IPA phonetic typography, and ASCII waveform dividers with real WebGL2 shaders, an interactive ASCII horizon canvas, and a physics slingshot dispatch control.",
+  "summary": "Stark obsidian-and-ice polarity fused with Bricolage Grotesque, live GradientASCII horizon, WebGL2 SignalOrb & RefineFrame shaders, dotted fiber topography, and SlingButton physics.",
+  "description": "High-contrast monolithic minimalism inspired by European design-technology studios. Pairs stark light/dark hard cuts, IPA phonetic typography, and ASCII waveform dividers with real WebGL2 shaders, an interactive ASCII horizon canvas, and hyperbolic rubberband slingshot physics.",
   "colors": ["#08090C", "#F6F8FF", "#1E3FD8"],
-  "fonts": ["Inter", "JetBrains Mono"],
+  "fonts": ["Bricolage Grotesque", "IBM Plex Mono"],
   "tags": ["dark", "editorial", "webgl", "ascii", "motion"],
   "created": "2026-12-21"
 }

@@ -3,23 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier Nord — Issue 04 | Swiss Editorial</title>
+  <title>Atelier Nord — Issue 04 | Swiss Editorial Monograph</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F5F2EB;
-      --surface: #EDE8DC;
-      --ink: #141413;
-      --muted: #57534E;
-      --rule: #D4CEC1;
-      --accent: #C53018;
-      --accent-ink: #FFFFFF;
-      --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
-      --font-serif: "Newsreader", Georgia, serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --raw-paper: #F5F2EB;
+      --raw-paper-deep: #EAE4D6;
+      --raw-ink: #141413;
+      --raw-muted: #56524C;
+      --raw-rule: #D0C9BA;
+      --raw-vermilion: #C53018;
+      --raw-white: #FFFFFF;
+
+      --bg: var(--raw-paper);
+      --surface: var(--raw-paper-deep);
+      --ink: var(--raw-ink);
+      --muted: var(--raw-muted);
+      --rule: var(--raw-rule);
+      --accent: var(--raw-vermilion);
+      --accent-ink: var(--raw-white);
+
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -29,25 +38,43 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.55;
+      line-height: 1.5;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+    .scroll-rule {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 60;
     }
 
-    /* Top bar */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3.2vw, 2.75rem);
+    }
+
+    /* Sticky Topbar */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 242, 235, 0.9);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--rule);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
@@ -55,138 +82,135 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      min-height: 54px;
       gap: 1rem;
-      min-height: 52px;
-      flex-wrap: wrap;
-      padding: 0.5rem 0;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 500;
-    }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      background: var(--accent);
-      display: inline-block;
-    }
-    .nav {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .nav a {
-      padding: 0.25rem 0;
-      border-bottom: 1px solid transparent;
-      transition: border-color 180ms var(--ease), color 180ms var(--ease);
-    }
-    .nav a:hover { border-color: var(--ink); color: var(--accent); }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 500; }
+    .brand-dot { width: 9px; height: 9px; background: var(--accent); display: inline-block; }
+    .nav { display: flex; gap: 1.6rem; }
+    .nav a { border-bottom: 1px solid transparent; padding: 0.2rem 0; transition: border-color 180ms var(--ease), color 180ms var(--ease); }
+    .nav a:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Hero */
+    /* Hero with Procedural Architectural Monograph Plate */
     .hero {
       border-bottom: 1px solid var(--rule);
-      padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2rem;
     }
     .hero-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 2rem;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
       align-items: end;
     }
-    .hero-meta {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
+    .hero-left { grid-column: 1 / span 7; }
     .hero-title {
-      grid-column: 1 / span 8;
       margin: 0;
-      font-size: clamp(2.75rem, 6.5vw, 5.5rem);
-      line-height: 0.96;
-      letter-spacing: -0.035em;
-      font-weight: 700;
-      text-wrap: balance;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(3.4rem, 7.6vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
     }
     .hero-title em {
-      font-family: var(--font-serif);
       font-style: italic;
-      font-weight: 400;
       color: var(--accent);
     }
-    .hero-aside {
-      grid-column: 9 / -1;
-      border-left: 1px solid var(--rule);
-      padding-left: 1.5rem;
-    }
-    .hero-aside p {
-      margin: 0 0 1.5rem;
+    .hero-copy {
+      margin: 1.75rem 0 2rem;
+      max-width: 44ch;
+      font-size: 1.05rem;
       color: var(--muted);
-      font-size: 1.02rem;
-      max-width: 36ch;
+      line-height: 1.6;
     }
     .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.25rem;
+      padding: 0.82rem 1.35rem;
       border: 1px solid var(--ink);
       background: var(--ink);
       color: var(--bg);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+      transition: all 200ms var(--ease);
     }
     .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink);
-    }
-    .btn-ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: var(--bg); }
 
-    /* Metrics strip */
+    .hero-plate {
+      grid-column: 8 / -1;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      max-height: 540px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-plate svg { width: 100%; height: 100%; display: block; }
+    .plate-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: rgba(245, 242, 235, 0.92);
+      border-top: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    /* Hairline Metrics Band */
     .metrics {
-      border-bottom: 1px solid var(--rule);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       background: var(--rule);
       gap: 1px;
+      border-bottom: 1px solid var(--rule);
     }
     .metric {
       background: var(--bg);
-      padding: 1.5rem clamp(1rem, 2.5vw, 2rem);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
     }
     .metric-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.55rem;
     }
     .metric-value {
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
       line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Section header */
+    /* Archive Section + Floating Hover Preview */
     .section {
-      padding: clamp(3rem, 6vw, 5.5rem) 0;
+      padding: clamp(3.5rem, 7vw, 6rem) 0;
       border-bottom: 1px solid var(--rule);
     }
     .section-head {
@@ -195,11 +219,11 @@
       align-items: flex-end;
       gap: 1.5rem;
       flex-wrap: wrap;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
     }
     .section-index {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--accent);
       letter-spacing: 0.08em;
       display: block;
@@ -207,154 +231,146 @@
     }
     .section-title {
       margin: 0;
-      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-      letter-spacing: -0.025em;
-      line-height: 1.08;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
 
-    /* Filter tabs */
-    .filters {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
+    .filters { display: flex; gap: 0.35rem; flex-wrap: wrap; }
     .filter-btn {
       border: 1px solid var(--rule);
-      background: transparent;
-      padding: 0.5rem 0.9rem;
+      padding: 0.48rem 0.9rem;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--muted);
       transition: all 160ms var(--ease);
     }
     .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .filter-btn[aria-pressed="true"] {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
-    }
+    .filter-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-    /* Archive index table */
-    .archive-list {
-      border-top: 1px solid var(--ink);
-    }
+    .archive-list { border-top: 1px solid var(--ink); }
     .archive-row {
       display: grid;
-      grid-template-columns: 72px 1.6fr 1fr 110px 44px;
+      grid-template-columns: 64px 1.8fr 1fr 100px 44px;
       align-items: center;
       gap: 1rem;
-      padding: 1.35rem 0.5rem;
+      width: 100%;
+      text-align: left;
+      padding: 1.5rem 0.5rem;
       border-bottom: 1px solid var(--rule);
-      transition: background 180ms var(--ease), padding-left 180ms var(--ease);
+      transition: opacity 200ms var(--ease), background 180ms var(--ease), padding-left 220ms var(--ease);
     }
-    .archive-row:hover {
-      background: var(--surface);
-      padding-left: 1rem;
-    }
-    .row-num {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-    .row-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .row-sub {
-      display: block;
-      font-size: 0.92rem;
-      font-weight: 400;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-    .row-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-    }
-    .row-year {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-    .row-arrow {
-      text-align: right;
-      font-family: var(--font-mono);
-      transition: transform 180ms var(--ease);
-    }
+    .archive-list:hover .archive-row:not(:hover) { opacity: 0.34; }
+    .archive-row:hover { background: var(--surface); padding-left: 1rem; }
+    .row-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .row-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; }
+    .row-sub { display: block; font-family: var(--font-sans); font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem; }
+    .row-tag { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .row-year { font-family: var(--font-mono); font-size: 0.78rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .row-arrow { text-align: right; font-family: var(--font-mono); transition: transform 180ms var(--ease); }
     .archive-row:hover .row-arrow { transform: translateX(4px); color: var(--accent); }
 
-    /* Editorial principles 3-col hairline grid */
+    /* Cursor-following preview card */
+    .hover-plate {
+      position: fixed;
+      width: 240px;
+      aspect-ratio: 4 / 5;
+      pointer-events: none;
+      z-index: 45;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.92);
+      transition: opacity 180ms ease, transform 220ms var(--ease);
+      overflow: hidden;
+    }
+    .hover-plate.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .hover-plate svg { width: 100%; height: 100%; display: block; }
+
+    /* Principles Asymmetric Grid */
     .principles-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--rule);
+      grid-template-columns: repeat(12, 1fr);
       gap: 1px;
+      background: var(--rule);
       border: 1px solid var(--rule);
     }
     .principle {
       background: var(--bg);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
+      padding: clamp(1.75rem, 3.2vw, 2.75rem);
+      grid-column: span 4;
     }
     .principle-kicker {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
     }
     .principle h3 {
       margin: 0 0 0.75rem;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.85rem;
+      line-height: 1.08;
     }
-    .principle p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 40ch;
-    }
+    .principle p { margin: 0; color: var(--muted); line-height: 1.6; }
 
-    /* Footer */
-    footer {
-      padding: 2.5rem 0 3.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--muted);
+    /* Monograph Spec Drawer */
+    .spec-dialog {
+      width: min(640px, calc(100vw - 2rem));
+      max-height: 88vh;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0;
+      overflow: hidden;
     }
-    .footer-inner {
+    .spec-dialog::backdrop { background: rgba(20, 20, 19, 0.55); }
+    .spec-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
-    .swatch-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+    .spec-body { padding: 1.75rem; overflow-y: auto; max-height: calc(88vh - 54px); }
+    .spec-body h3 { font-family: var(--font-serif); font-weight: 400; font-size: 2.3rem; margin: 0 0 0.5rem; line-height: 1; }
+    .spec-body p { color: var(--muted); margin: 0 0 1.25rem; }
+    .spec-plate { border: 1px solid var(--ink); background: var(--surface); aspect-ratio: 16 / 10; margin-bottom: 1.25rem; overflow: hidden; }
+    .spec-plate svg { width: 100%; height: 100%; display: block; }
+    .spec-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.76rem; }
+    .spec-table tr { border-bottom: 1px solid var(--rule); }
+    .spec-table th { text-align: left; padding: 0.65rem 0; color: var(--muted); font-weight: 400; text-transform: uppercase; }
+    .spec-table td { text-align: right; padding: 0.65rem 0; }
+
+    footer {
+      padding: 2.5rem 0 3.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
     }
-    .swatch-box {
-      width: 14px;
-      height: 14px;
-      border: 1px solid var(--ink);
-      display: inline-block;
-    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .swatch-inline { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .swatch-box { width: 13px; height: 13px; border: 1px solid var(--ink); display: inline-block; }
 
     @media (max-width: 960px) {
-      .hero-title, .hero-aside { grid-column: 1 / -1; }
-      .hero-aside { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 1.5rem; }
+      .hero-left, .hero-plate { grid-column: 1 / -1; }
+      .hero-plate { max-height: 360px; }
       .metrics { grid-template-columns: repeat(2, 1fr); }
-      .principles-grid { grid-template-columns: 1fr; }
-      .archive-row { grid-template-columns: 48px 1fr auto; }
+      .principle { grid-column: 1 / -1; }
+      .archive-row { grid-template-columns: 44px 1fr auto; }
       .row-tag, .row-arrow { display: none; }
+      .hover-plate { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -363,12 +379,14 @@
   </style>
 </head>
 <body>
+  <div class="scroll-rule" id="scroll-rule" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Atelier Nord / Issue 04</a>
       <nav class="nav" aria-label="Primary">
         <a href="#archive">01 Index</a>
-        <a href="#principles">02 Principles</a>
+        <a href="#principles">02 Manifesto</a>
         <a href="#colophon">03 Colophon</a>
       </nav>
     </div>
@@ -376,19 +394,39 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container">
         <div class="hero-meta">
           <span>Zürich — Copenhagen Monograph</span>
-          <span>Grid System: 12-Col / 1px Hairline</span>
+          <span>12-Column Grid / 1px Hairline</span>
         </div>
-        <h1 class="hero-title">Form follows <em>legible</em> discipline.</h1>
-        <div class="hero-aside">
-          <p>
-            An archival index of spatial architecture, type foundries, and restrained digital systems built on Swiss typographic proportion.
-          </p>
-          <div class="cta-row">
-            <a class="btn" href="#archive">Explore Archive →</a>
-            <a class="btn btn-ghost" href="#principles">Read Manifesto</a>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1 class="hero-title">Form follows <em>legible</em> discipline.</h1>
+            <p class="hero-copy">
+              An archival index of daylight architecture, bespoke optical typefaces, and restrained civic wayfinding systems shaped by Swiss typographic proportion.
+            </p>
+            <div class="cta-row">
+              <a class="btn" href="#archive">Browse Archive →</a>
+              <a class="btn btn-ghost" href="#principles">Read Manifesto</a>
+            </div>
+          </div>
+          <div class="hero-plate" aria-label="Elevation drawing plate 01">
+            <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural elevation study">
+              <rect width="400" height="500" fill="#EAE4D6"/>
+              <path d="M40 40H360M40 120H360M40 200H360M40 280H360M40 360H360M40 440H360" stroke="#D0C9BA" stroke-width="1"/>
+              <path d="M80 40V440M160 40V440M240 40V440M320 40V440" stroke="#D0C9BA" stroke-width="1"/>
+              <rect x="80" y="140" width="160" height="260" fill="#F5F2EB" stroke="#141413" stroke-width="1.5"/>
+              <rect x="200" y="80" width="120" height="320" fill="#141413"/>
+              <path d="M200 180H320M200 260H320M200 340H320" stroke="#F5F2EB" stroke-width="1" stroke-opacity="0.35"/>
+              <circle cx="140" cy="220" r="38" fill="#C53018"/>
+              <path d="M60 400H340" stroke="#141413" stroke-width="2"/>
+              <text x="48" y="64" fill="#56524C" font-family="IBM Plex Mono, monospace" font-size="10">FIG. 04 — ELEVATION N/W</text>
+              <text x="352" y="64" text-anchor="end" fill="#141413" font-family="IBM Plex Mono, monospace" font-size="10">1 : 100</text>
+            </svg>
+            <div class="plate-caption">
+              <span>Kunsthalle Annex</span>
+              <span>Plate 01</span>
+            </div>
           </div>
         </div>
       </div>
@@ -400,15 +438,15 @@
         <div class="metric-value">048</div>
       </div>
       <div class="metric">
-        <div class="metric-label">Base Grid Module</div>
+        <div class="metric-label">Grid Module</div>
         <div class="metric-value">8px</div>
       </div>
       <div class="metric">
-        <div class="metric-label">Contrast Ratio</div>
+        <div class="metric-label">Ink Contrast</div>
         <div class="metric-value">16.5:1</div>
       </div>
       <div class="metric">
-        <div class="metric-label">Print Edition</div>
+        <div class="metric-label">Edition Year</div>
         <div class="metric-value">2026</div>
       </div>
     </section>
@@ -428,43 +466,7 @@
           </div>
         </div>
 
-        <div class="archive-list" id="archive-list">
-          <article class="archive-row" data-category="architecture">
-            <span class="row-num">01</span>
-            <div class="row-title">Kunsthalle Basel Annex<span class="row-sub">Daylight concrete gallery and modular exhibition walls</span></div>
-            <span class="row-tag">Architecture</span>
-            <span class="row-year">2026</span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </article>
-          <article class="archive-row" data-category="typography">
-            <span class="row-num">02</span>
-            <div class="row-title">Neue Grotesque Specimen<span class="row-sub">Optical sizes for dense tabular interfaces and signage</span></div>
-            <span class="row-tag">Typography</span>
-            <span class="row-year">2025</span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </article>
-          <article class="archive-row" data-category="systems">
-            <span class="row-num">03</span>
-            <div class="row-title">Helvetic Transit Wayfinding<span class="row-sub">High-contrast timetable legibility under low-lux platforms</span></div>
-            <span class="row-tag">Systems</span>
-            <span class="row-year">2025</span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </article>
-          <article class="archive-row" data-category="architecture">
-            <span class="row-num">04</span>
-            <div class="row-title">Nordic Timber Pavilion<span class="row-sub">Prefabricated cedar modules assembled on a 1.2m grid</span></div>
-            <span class="row-tag">Architecture</span>
-            <span class="row-year">2024</span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </article>
-          <article class="archive-row" data-category="systems">
-            <span class="row-num">05</span>
-            <div class="row-title">Archival Token Specification<span class="row-sub">Three-color editorial system built for zero-dependency web</span></div>
-            <span class="row-tag">Systems</span>
-            <span class="row-year">2026</span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </article>
-        </div>
+        <div class="archive-list" id="archive-list"></div>
       </div>
     </section>
 
@@ -478,50 +480,150 @@
         </div>
         <div class="principles-grid">
           <article class="principle">
-            <div class="principle-kicker">Rule 01 — Proportion</div>
-            <h3>Typography carries hierarchy</h3>
-            <p>Scale, weight, and negative space do the heavy lifting. Avoid decorative shadows or nested boxes when crisp alignment already separates ideas.</p>
+            <div class="principle-kicker">01 — Proportion</div>
+            <h3>Typography carries authority</h3>
+            <p>Instrument Serif italics paired against disciplined grotesque copy give warmth and tension without resorting to loud gradients or shadows.</p>
           </article>
           <article class="principle">
-            <div class="principle-kicker">Rule 02 — Restraint</div>
-            <h3>One accent, never three</h3>
-            <p>Archival paper and deep ink establish calm authority across 95% of the viewport, letting vermilion punctuate only deliberate focal points.</p>
+            <div class="principle-kicker">02 — Restraint</div>
+            <h3>One vermilion signal</h3>
+            <p>Archival paper and carbon ink hold 95% of the visual field so every crimson mark feels deliberate, unmistakable, and memorable.</p>
           </article>
           <article class="principle">
-            <div class="principle-kicker">Rule 03 — Structure</div>
-            <h3>Expose the hairline grid</h3>
-            <p>Visible 1px dividers create rhythmic pacing across tables, metrics, and editorial bands while keeping dense information effortless to scan.</p>
+            <div class="principle-kicker">03 — Honesty</div>
+            <h3>Expose the construction</h3>
+            <p>Visible 1px dividers, numbered plates, and tabular indices invite curiosity and reward slow reading across every screen size.</p>
           </article>
         </div>
       </div>
     </section>
   </main>
 
+  <div class="hover-plate" id="hover-plate" aria-hidden="true"></div>
+
+  <dialog class="spec-dialog" id="spec-dialog" aria-labelledby="spec-title">
+    <div class="spec-head">
+      <span id="spec-num">PLATE 01</span>
+      <button type="button" id="spec-close">Close ×</button>
+    </div>
+    <div class="spec-body">
+      <div class="spec-plate" id="spec-plate"></div>
+      <h3 id="spec-title"></h3>
+      <p id="spec-desc"></p>
+      <table class="spec-table" id="spec-table"></table>
+    </div>
+  </dialog>
+
   <footer id="colophon">
     <div class="container footer-inner">
-      <span>WebDesignStudio — Style #01: Swiss Editorial</span>
+      <span>WebDesignStudio — Style #01: Swiss Editorial (v2)</span>
       <span class="swatch-inline">
-        <span class="swatch-box" style="background:#F5F2EB" title="#F5F2EB"></span>
-        <span class="swatch-box" style="background:#141413" title="#141413"></span>
-        <span class="swatch-box" style="background:#C53018" title="#C53018"></span>
-        <span>#F5F2EB / #141413 / #C53018</span>
+        <span class="swatch-box" style="background:#F5F2EB"></span>
+        <span class="swatch-box" style="background:#141413"></span>
+        <span class="swatch-box" style="background:#C53018"></span>
+        <span>Instrument Serif · DM Sans · IBM Plex Mono</span>
       </span>
     </div>
   </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const rows = document.querySelectorAll('.archive-row');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        rows.forEach((row) => {
-          const match = filter === 'all' || row.dataset.category === filter;
-          row.style.display = match ? '' : 'none';
+    const WORKS = [
+      {
+        num: '01', cat: 'architecture', year: '2026', title: 'Kunsthalle Basel Annex',
+        sub: 'Daylight concrete gallery and modular exhibition walls',
+        desc: 'A quiet concrete pavilion sculpted to diffuse northern sky light evenly across large-format typographic exhibitions without overhead track glare.',
+        specs: [['Location', 'Basel, CH'], ['Area', '2,400 m²'], ['Primary Material', 'Board-formed concrete'], ['Daylight Factor', '4.2%']],
+        svg: `<svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" fill="#EAE4D6"/><rect x="44" y="56" width="190" height="150" fill="#F5F2EB" stroke="#141413" stroke-width="1.5"/><rect x="190" y="34" width="166" height="172" fill="#141413"/><circle cx="118" cy="126" r="34" fill="#C53018"/><line x1="28" y1="206" x2="372" y2="206" stroke="#141413" stroke-width="2"/></svg>`
+      },
+      {
+        num: '02', cat: 'typography', year: '2025', title: 'Neue Serif Optical Cut',
+        sub: 'High-contrast display italics engineered for dense monographs',
+        desc: 'Balanced hairline serifs designed specifically for editorial headlines paired alongside small uppercase monospace metadata across print and screen.',
+        specs: [['Glyphs', '680'], ['Optical Range', '24–144 pt'], ['Formats', 'WOFF2 / OTF'], ['License', 'Studio Archive']],
+        svg: `<svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" fill="#141413"/><text x="40" y="176" fill="#F5F2EB" font-family="Instrument Serif, serif" font-style="italic" font-size="152">Ag</text><line x1="36" y1="176" x2="364" y2="176" stroke="#C53018" stroke-width="1.5"/><line x1="36" y1="78" x2="364" y2="78" stroke="#F5F2EB" stroke-opacity="0.25" stroke-dasharray="4 4"/></svg>`
+      },
+      {
+        num: '03', cat: 'systems', year: '2025', title: 'Helvetic Transit Wayfinding',
+        sub: 'High-contrast timetable legibility under low-lux platforms',
+        desc: 'Modular aluminum signage tested under 18-lux evening fog conditions to cut average commuter decision latency by 31%.',
+        specs: [['Contrast Ratio', '16.8 : 1'], ['Viewing Distance', '42 m'], ['Decision Lift', '−31% latency'], ['Status', 'Deployed']],
+        svg: `<svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" fill="#EAE4D6"/><rect x="44" y="64" width="312" height="132" fill="#141413"/><rect x="64" y="88" width="16" height="84" fill="#C53018"/><rect x="100" y="96" width="180" height="18" fill="#F5F2EB"/><rect x="100" y="128" width="120" height="12" fill="#F5F2EB" fill-opacity="0.55"/><rect x="100" y="152" width="150" height="12" fill="#F5F2EB" fill-opacity="0.35"/><path d="M300 130H334M320 116L334 130L320 144" stroke="#F5F2EB" stroke-width="3"/></svg>`
+      },
+      {
+        num: '04', cat: 'architecture', year: '2024', title: 'Nordic Timber Pavilion',
+        sub: 'Prefabricated cedar modules assembled on a 1.2m grid',
+        desc: 'Dry-jointed cedar colonnades built for seasonal disassembly with zero concrete foundation footings.',
+        specs: [['Location', 'Aarhus, DK'], ['Assembly Time', '4 Days'], ['Grid Module', '1,200 mm'], ['Carbon', 'Net Negative']],
+        svg: `<svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" fill="#F5F2EB"/><path d="M56 56H344M56 204H344" stroke="#141413" stroke-width="3"/><g stroke="#141413" stroke-width="6"><line x1="88" y1="56" x2="88" y2="204"/><line x1="140" y1="56" x2="140" y2="204"/><line x1="192" y1="56" x2="192" y2="204"/><line x1="244" y1="56" x2="244" y2="204"/><line x1="296" y1="56" x2="296" y2="204"/></g><rect x="236" y="114" width="76" height="90" fill="#C53018" fill-opacity="0.9"/></svg>`
+      },
+      {
+        num: '05', cat: 'systems', year: '2026', title: 'Archival Token Specification',
+        sub: 'Three-tier editorial token pipeline for zero-dependency web',
+        desc: 'Strict CSS variable contract mapping raw archival pigments to semantic UI roles so dark/light themes never leak magic hex values.',
+        specs: [['Core Pigments', '3 Colors'], ['Typography', '3 Roles'], ['JS Payload', '2.1 KB'], ['Accessibility', 'WCAG AAA']],
+        svg: `<svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" fill="#EAE4D6"/><rect x="52" y="56" width="90" height="148" fill="#F5F2EB" stroke="#141413"/><rect x="155" y="56" width="90" height="148" fill="#141413"/><rect x="258" y="56" width="90" height="148" fill="#C53018"/></svg>`
+      }
+    ];
+
+    const listEl = document.getElementById('archive-list');
+    const hoverPlate = document.getElementById('hover-plate');
+    const specDialog = document.getElementById('spec-dialog');
+    const scrollRule = document.getElementById('scroll-rule');
+
+    window.addEventListener('scroll', () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollRule.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
+    }, { passive: true });
+
+    function openSpec(item) {
+      document.getElementById('spec-num').textContent = `PLATE ${item.num} — ${item.cat.toUpperCase()}`;
+      document.getElementById('spec-title').textContent = item.title;
+      document.getElementById('spec-desc').textContent = item.desc;
+      document.getElementById('spec-plate').innerHTML = item.svg;
+      document.getElementById('spec-table').innerHTML = item.specs
+        .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
+        .join('');
+      specDialog.showModal();
+    }
+
+    function renderRows(filter = 'all') {
+      listEl.innerHTML = '';
+      WORKS.filter((w) => filter === 'all' || w.cat === filter).forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'archive-row';
+        btn.innerHTML = `
+          <span class="row-num">${item.num}</span>
+          <span class="row-title">${item.title}<span class="row-sub">${item.sub}</span></span>
+          <span class="row-tag">${item.cat}</span>
+          <span class="row-year">${item.year}</span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        `;
+        btn.addEventListener('click', () => openSpec(item));
+        btn.addEventListener('pointerenter', () => {
+          hoverPlate.innerHTML = item.svg;
+          hoverPlate.classList.add('is-on');
         });
+        btn.addEventListener('pointermove', (e) => {
+          hoverPlate.style.left = `${e.clientX + 160}px`;
+          hoverPlate.style.top = `${e.clientY - 20}px`;
+        });
+        btn.addEventListener('pointerleave', () => hoverPlate.classList.remove('is-on'));
+        listEl.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderRows(btn.dataset.filter);
       });
     });
+
+    document.getElementById('spec-close').addEventListener('click', () => specDialog.close());
+    specDialog.addEventListener('click', (e) => { if (e.target === specDialog) specDialog.close(); });
+
+    renderRows('all');
   </script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+{
+  "slug": "kinetic-atelier",
+  "name": "KOVA Atelier — Monograph",
+  "style": "Kinetic Editorial",
+  "purpose": "Architectural & Industrial Design House",
+  "summary": "Fraunces optical-serif storytelling with live Dawn/Noon/Dusk sunlight shifting, scroll-scrubbed horizontal works filmstrip, tactile material lab, sticky manifesto stack, and live commission estimator.",
+  "description": "A flagship $10k-grade interactive website showcase. Replaces generic sans-serif defaults with expressive Fraunces optical italics, Archivo precision UI, procedural architectural plates, magnetic CTAs, and purposeful scroll choreography built on curiosity and peak-end psychology.",
+  "colors": ["#F4F0E8", "#151311", "#B84422"],
+  "fonts": ["Fraunces", "Archivo", "IBM Plex Mono"],
+  "tags": ["editorial", "motion", "interactive", "light", "signature"],
+  "created": "2026-12-21"
+}
