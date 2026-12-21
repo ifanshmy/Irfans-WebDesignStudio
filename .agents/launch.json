@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "servers": [
+    {
+      "name": "WebDesignStudio Gallery (Python)",
+      "command": "python -m http.server 8080",
+      "cwd": ".",
+      "url": "http://localhost:8080/dashboard/",
+      "notes": "Serves the repo root so dashboard/ can fetch ../designs/<slug>/design.json without CORS issues."
+    },
+    {
+      "name": "WebDesignStudio Gallery (Node Fallback)",
+      "command": "npx --yes serve -l 8080 .",
+      "cwd": ".",
+      "url": "http://localhost:8080/dashboard/",
+      "notes": "Use if Python is unavailable."
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Nord — Issue 04 | Swiss Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F2EB;
+      --surface: #EDE8DC;
+      --ink: #141413;
+      --muted: #57534E;
+      --rule: #D4CEC1;
+      --accent: #C53018;
+      --accent-ink: #FFFFFF;
+      --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 52px;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      padding: 0.25rem 0;
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease), color 180ms var(--ease);
+    }
+    .nav a:hover { border-color: var(--ink); color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2rem;
+      align-items: end;
+    }
+    .hero-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .hero-title {
+      grid-column: 1 / span 8;
+      margin: 0;
+      font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+    .hero-aside {
+      grid-column: 9 / -1;
+      border-left: 1px solid var(--rule);
+      padding-left: 1.5rem;
+    }
+    .hero-aside p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 36ch;
+    }
+    .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* Metrics strip */
+    .metrics {
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--rule);
+      gap: 1px;
+    }
+    .metric {
+      background: var(--bg);
+      padding: 1.5rem clamp(1rem, 2.5vw, 2rem);
+    }
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .metric-value {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Section header */
+    .section {
+      padding: clamp(3rem, 6vw, 5.5rem) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1px solid var(--rule);
+      background: transparent;
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      transition: all 160ms var(--ease);
+    }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Archive index table */
+    .archive-list {
+      border-top: 1px solid var(--ink);
+    }
+    .archive-row {
+      display: grid;
+      grid-template-columns: 72px 1.6fr 1fr 110px 44px;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.35rem 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      transition: background 180ms var(--ease), padding-left 180ms var(--ease);
+    }
+    .archive-row:hover {
+      background: var(--surface);
+      padding-left: 1rem;
+    }
+    .row-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .row-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .row-sub {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .row-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+    .row-year {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .row-arrow {
+      text-align: right;
+      font-family: var(--font-mono);
+      transition: transform 180ms var(--ease);
+    }
+    .archive-row:hover .row-arrow { transform: translateX(4px); color: var(--accent); }
+
+    /* Editorial principles 3-col hairline grid */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--rule);
+      gap: 1px;
+      border: 1px solid var(--rule);
+    }
+    .principle {
+      background: var(--bg);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+    }
+    .principle-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .principle h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 40ch;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0 3.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .swatch-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .swatch-box {
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--ink);
+      display: inline-block;
+    }
+
+    @media (max-width: 960px) {
+      .hero-title, .hero-aside { grid-column: 1 / -1; }
+      .hero-aside { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 1.5rem; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .principles-grid { grid-template-columns: 1fr; }
+      .archive-row { grid-template-columns: 48px 1fr auto; }
+      .row-tag, .row-arrow { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Atelier Nord / Issue 04</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#archive">01 Index</a>
+        <a href="#principles">02 Principles</a>
+        <a href="#colophon">03 Colophon</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-meta">
+          <span>Zürich — Copenhagen Monograph</span>
+          <span>Grid System: 12-Col / 1px Hairline</span>
+        </div>
+        <h1 class="hero-title">Form follows <em>legible</em> discipline.</h1>
+        <div class="hero-aside">
+          <p>
+            An archival index of spatial architecture, type foundries, and restrained digital systems built on Swiss typographic proportion.
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="#archive">Explore Archive →</a>
+            <a class="btn btn-ghost" href="#principles">Read Manifesto</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Issue metrics">
+      <div class="metric">
+        <div class="metric-label">Cataloged Works</div>
+        <div class="metric-value">048</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Base Grid Module</div>
+        <div class="metric-value">8px</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Contrast Ratio</div>
+        <div class="metric-value">16.5:1</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Print Edition</div>
+        <div class="metric-value">2026</div>
+      </div>
+    </section>
+
+    <section class="section" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">SECTION 01</span>
+            <h2 class="section-title">Selected Monograph Index</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter by discipline">
+            <button class="filter-btn" data-filter="all" aria-pressed="true">All (5)</button>
+            <button class="filter-btn" data-filter="architecture" aria-pressed="false">Architecture</button>
+            <button class="filter-btn" data-filter="typography" aria-pressed="false">Typography</button>
+            <button class="filter-btn" data-filter="systems" aria-pressed="false">Systems</button>
+          </div>
+        </div>
+
+        <div class="archive-list" id="archive-list">
+          <article class="archive-row" data-category="architecture">
+            <span class="row-num">01</span>
+            <div class="row-title">Kunsthalle Basel Annex<span class="row-sub">Daylight concrete gallery and modular exhibition walls</span></div>
+            <span class="row-tag">Architecture</span>
+            <span class="row-year">2026</span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </article>
+          <article class="archive-row" data-category="typography">
+            <span class="row-num">02</span>
+            <div class="row-title">Neue Grotesque Specimen<span class="row-sub">Optical sizes for dense tabular interfaces and signage</span></div>
+            <span class="row-tag">Typography</span>
+            <span class="row-year">2025</span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </article>
+          <article class="archive-row" data-category="systems">
+            <span class="row-num">03</span>
+            <div class="row-title">Helvetic Transit Wayfinding<span class="row-sub">High-contrast timetable legibility under low-lux platforms</span></div>
+            <span class="row-tag">Systems</span>
+            <span class="row-year">2025</span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </article>
+          <article class="archive-row" data-category="architecture">
+            <span class="row-num">04</span>
+            <div class="row-title">Nordic Timber Pavilion<span class="row-sub">Prefabricated cedar modules assembled on a 1.2m grid</span></div>
+            <span class="row-tag">Architecture</span>
+            <span class="row-year">2024</span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </article>
+          <article class="archive-row" data-category="systems">
+            <span class="row-num">05</span>
+            <div class="row-title">Archival Token Specification<span class="row-sub">Three-color editorial system built for zero-dependency web</span></div>
+            <span class="row-tag">Systems</span>
+            <span class="row-year">2026</span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">SECTION 02</span>
+            <h2 class="section-title">Three Rules of the Grid</h2>
+          </div>
+        </div>
+        <div class="principles-grid">
+          <article class="principle">
+            <div class="principle-kicker">Rule 01 — Proportion</div>
+            <h3>Typography carries hierarchy</h3>
+            <p>Scale, weight, and negative space do the heavy lifting. Avoid decorative shadows or nested boxes when crisp alignment already separates ideas.</p>
+          </article>
+          <article class="principle">
+            <div class="principle-kicker">Rule 02 — Restraint</div>
+            <h3>One accent, never three</h3>
+            <p>Archival paper and deep ink establish calm authority across 95% of the viewport, letting vermilion punctuate only deliberate focal points.</p>
+          </article>
+          <article class="principle">
+            <div class="principle-kicker">Rule 03 — Structure</div>
+            <h3>Expose the hairline grid</h3>
+            <p>Visible 1px dividers create rhythmic pacing across tables, metrics, and editorial bands while keeping dense information effortless to scan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="colophon">
+    <div class="container footer-inner">
+      <span>WebDesignStudio — Style #01: Swiss Editorial</span>
+      <span class="swatch-inline">
+        <span class="swatch-box" style="background:#F5F2EB" title="#F5F2EB"></span>
+        <span class="swatch-box" style="background:#141413" title="#141413"></span>
+        <span class="swatch-box" style="background:#C53018" title="#C53018"></span>
+        <span>#F5F2EB / #141413 / #C53018</span>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('.archive-row');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        rows.forEach((row) => {
+          const match = filter === 'all' || row.dataset.category === filter;
+          row.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

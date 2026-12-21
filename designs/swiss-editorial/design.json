@@ -1,0 +1,12 @@
+{
+  "slug": "swiss-editorial",
+  "name": "Atelier Nord — Issue 04",
+  "style": "Swiss Editorial",
+  "purpose": "Architecture & Design Monograph",
+  "summary": "Asymmetric 12-column editorial grid with 1px hairline rules, archival paper, and a restrained vermilion accent.",
+  "description": "Inspired by International Typographic Style, this single-file monograph pairs tight-tracked grotesque headlines and italic editorial serifs with monospace indexing, tabular metrics, and flat zero-shadow geometry.",
+  "colors": ["#F5F2EB", "#141413", "#C53018"],
+  "fonts": ["Space Grotesk", "Newsreader", "JetBrains Mono"],
+  "tags": ["editorial", "grid", "minimal", "light"],
+  "created": "2026-12-18"
+}
