@@ -28,6 +28,18 @@ function showToast(message) {
 function showBanner(html) {
   bannerEl.innerHTML = html;
   bannerEl.hidden = false;
+  const retryBtn = bannerEl.querySelector('[data-retry-live]');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', () => {
+      bannerEl.hidden = true;
+      loadDesigns();
+    });
+  }
+}
+
+function hideBanner() {
+  bannerEl.hidden = true;
+  bannerEl.innerHTML = '';
 }
 
 async function copyText(text, label) {
@@ -39,40 +51,76 @@ async function copyText(text, label) {
   }
 }
 
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchLiveDesigns() {
+  const listRes = await fetch('./designs-list.json', { cache: 'no-store' });
+  if (!listRes.ok) throw new Error(`HTTP ${listRes.status} loading designs-list.json`);
+  const slugs = await listRes.json();
+
+  const loaded = await Promise.all(
+    slugs.map(async (slug) => {
+      try {
+        const res = await fetch(`../designs/${slug}/design.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Missing design.json for ${slug}`);
+        const data = await res.json();
+        return { ...data, slug };
+      } catch (err) {
+        console.error(err);
+        return null;
+      }
+    })
+  );
+  return loaded.filter(Boolean);
+}
+
+function applyDesigns(designs) {
+  allDesigns = designs;
+  countEl.textContent = String(allDesigns.length);
+  renderTags();
+  renderGallery();
+}
+
+function useFallback(reasonHtml) {
+  const fallback = Array.isArray(window.__STUDIO_FALLBACK_DESIGNS__)
+    ? window.__STUDIO_FALLBACK_DESIGNS__
+    : [];
+  if (fallback.length > 0) {
+    applyDesigns(fallback);
+    showBanner(
+      `${reasonHtml} Showing cached gallery metadata (${fallback.length} designs). <button type="button" data-retry-live style="margin-left:0.5rem;padding:0.25rem 0.6rem;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:inherit;cursor:pointer;">Retry Live Load</button>`
+    );
+  } else {
+    showBanner(reasonHtml);
+  }
+}
+
 async function loadDesigns() {
   if (window.location.protocol === 'file:') {
-    showBanner(
-      '<strong>Local server required:</strong> Double-click <code>start-dashboard.bat</code> (or run <code>python -m http.server 8080</code> in the repo root) and open <code>http://localhost:8080/dashboard/</code> so the gallery can load <code>design.json</code> and <code>prompt.md</code>.'
+    useFallback(
+      '<strong>Offline preview mode:</strong> Open via <code>start-dashboard.bat</code> (or <code>python -m http.server 8080</code>) at <code>http://localhost:8080/dashboard/</code> to load live <code>design.json</code> &amp; <code>prompt.md</code>.'
     );
     return;
   }
 
-  try {
-    const listRes = await fetch('./designs-list.json', { cache: 'no-store' });
-    if (!listRes.ok) throw new Error(`HTTP ${listRes.status} loading designs-list.json`);
-    const slugs = await listRes.json();
-
-    const loaded = await Promise.all(
-      slugs.map(async (slug) => {
-        try {
-          const res = await fetch(`../designs/${slug}/design.json`, { cache: 'no-store' });
-          if (!res.ok) throw new Error(`Missing design.json for ${slug}`);
-          const data = await res.json();
-          return { ...data, slug };
-        } catch (err) {
-          console.error(err);
-          return null;
-        }
-      })
-    );
-
-    allDesigns = loaded.filter(Boolean);
-    countEl.textContent = String(allDesigns.length);
-    renderTags();
-    renderGallery();
-  } catch (err) {
-    showBanner(`<strong>Could not load gallery:</strong> ${err.message}`);
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const live = await fetchLiveDesigns();
+      hideBanner();
+      applyDesigns(live);
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0) await delay(600);
+    }
   }
+
+  useFallback(
+    `<strong>Live server unreachable (${lastErr?.message || 'fetch failed'}):</strong> Run <code>start-dashboard.bat</code> from the repo root.`
+  );
 }
 
 function renderTags() {
@@ -127,7 +175,9 @@ async function openPromptModal(design) {
     currentPromptText = await res.text();
     promptBodyEl.textContent = currentPromptText;
   } catch {
-    promptBodyEl.textContent = `Could not load designs/${design.slug}/prompt.md.`;
+    const fallbackNote = design.fallbackPrompt || `Could not load designs/${design.slug}/prompt.md.`;
+    currentPromptText = fallbackNote;
+    promptBodyEl.textContent = fallbackNote;
   }
 }
 

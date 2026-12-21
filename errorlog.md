@@ -10,6 +10,10 @@
 ---
 
 ## Entries
+- **2026-12-21 — `start-dashboard.bat` race condition & Windows Store `python.exe` stub**
+  - *What went wrong*: Launching the browser before `http.server` started caused `Could not load gallery: Failed to fetch`. Also, `where python` matches Windows 10/11's App Execution Alias stub even when Python isn't installed.
+  - *Rule to prevent it*: Verify runtimes by executing `python -c "import http.server"` (falling back to `py -3` and `npx --version`), delay launching the browser by 2 seconds until the server binds, and maintain `dashboard/designs-fallback.js` so the gallery always renders cards even if `fetch()` fails.
+
 - **2026-12-18 — Opening `dashboard/index.html` directly via `file://` blocks `fetch()`**
   - *What went wrong*: Browsers block `fetch('./designs-list.json')` over `file://` due to CORS restrictions, leaving the gallery blank.
   - *Rule to prevent it*: Always preview via `start-dashboard.bat` (or `python -m http.server 8080` from the repo root) at `http://localhost:8080/dashboard/`, and keep the friendly `file://` warning banner in `dashboard/script.js`.

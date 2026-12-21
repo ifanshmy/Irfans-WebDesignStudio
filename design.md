@@ -1,6 +1,6 @@
 # WebDesignStudio — Studio Design Rules & Version
 
-- **Studio Version**: `0.3.0`
+- **Studio Version**: `0.3.1`
 - **Last Updated**: `2026-12-21`
 - **Owner**: Irfan — Personal Website Preferences & Portfolio Studio
 

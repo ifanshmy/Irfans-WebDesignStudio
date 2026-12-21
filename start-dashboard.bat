@@ -13,27 +13,34 @@ echo   URL:     %URL%
 echo   Press Ctrl+C to stop the server.
 echo ==================================================
 
-start "" "%URL%"
-
-where python >nul 2>nul
+python -c "import http.server" >nul 2>nul
 if %ERRORLEVEL%==0 (
+  echo   Runtime: python
+  start "" /b cmd /c "timeout /t 2 /nobreak >nul & start "" %URL%"
   python -m http.server %PORT%
-  goto :eof
+  goto :end
 )
 
-where py >nul 2>nul
+py -3 -c "import http.server" >nul 2>nul
 if %ERRORLEVEL%==0 (
-  py -m http.server %PORT%
-  goto :eof
+  echo   Runtime: py -3
+  start "" /b cmd /c "timeout /t 2 /nobreak >nul & start "" %URL%"
+  py -3 -m http.server %PORT%
+  goto :end
 )
 
-where npx >nul 2>nul
+npx --version >nul 2>nul
 if %ERRORLEVEL%==0 (
+  echo   Runtime: npx serve
+  start "" /b cmd /c "timeout /t 2 /nobreak >nul & start "" %URL%"
   npx --yes serve -l %PORT% .
-  goto :eof
+  goto :end
 )
 
 echo.
-echo [ERROR] Could not find Python or Node/npx to start a local HTTP server.
-echo Install Python 3 or Node.js, or serve this folder with any static server.
+echo [ERROR] Could not find a working Python 3 or Node/npx runtime.
+echo Note: Windows Store python.exe stubs do not run http.server.
+echo Install Python 3 from python.org or Node.js from nodejs.org.
+:end
+echo.
 pause
